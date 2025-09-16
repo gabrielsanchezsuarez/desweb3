@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sobre mí - Ieremy Gonzalo Saavedra</title>
+  <link rel="stylesheet" href="/Parcial_IeremySaavedra/css/style.css">
+</head>
+
+<body>
+  <header>
+    <h1>Sobre mí</h1>
+    <nav>
+      <a href="index.html">Inicio</a>
+      <a href="about.html">Sobre mí</a>
+      <a href="api.html">API</a>
+    </nav>
+  </header>
+
+  <section>
+    <h2>Información personal</h2>
+    <p>Hola, mi nombre es <b>Ieremy Gonzalo Saavedra Cabrera</b>. 
+       Soy estudiante de Ingeniería de Sistemas y me gusta aprender cosas nuevas.</p>
+  </section>
+
+  <section>
+    <h2>Formulario de contacto</h2>
+    <form action="../Backend/procesar.php" method="POST">
+      <label>Nombre:</label><br>
+      <input type="text" name="nombre" required><br><br>
+
+      <label>Correo:</label><br>
+      <input type="email" name="correo" required><br><br>
+
+      <label>Mensaje:</label><br>
+      <textarea name="mensaje" required></textarea><br><br>
+
+      <input type="submit" value="Enviar">
+    </form>
+  </section>
+
+  <footer>
+    <p><b>2025</b> Página personal creada para caso de estudio</p>
+  </footer>
+</body>
+</html>

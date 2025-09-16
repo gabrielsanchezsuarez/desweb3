@@ -1,0 +1,223 @@
+/* ==== RESET ==== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* ==== BODY ==== */
+body {
+  background-color: #f4f6f9;
+  color: #333;
+  text-align: center;
+  line-height: 1.6;
+}
+
+/* ==== HEADER ==== */
+header {
+  background-color: #0066cc;
+  color: white;
+  padding: 15px 0;
+  margin-bottom: 30px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+header h1 {
+  margin-bottom: 8px;
+  font-size: 24px;
+}
+
+nav {
+  margin-top: 5px;
+}
+
+nav a {
+  color: white;
+  margin: 0 15px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: color 0.3s;
+}
+
+nav a:hover,
+nav a.active {
+  color: #ffdd57;
+}
+
+/* ==== SECCIONES ==== */
+section {
+  padding: 20px;
+  max-width: 900px;
+  margin: 20px auto;
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+/* ==== TITULOS UNIFORMES ==== */
+section h2 {
+  color: #0077cc; /* mismo color azul para todas las secciones */
+  font-size: 24px;
+  margin-bottom: 15px;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+/* ==== FOTO Y PRESENTACIÓN ==== */
+section img {
+  border-radius: 10px;
+  margin: 20px 0;
+  max-width: 280px;
+  width: 100%;
+  box-shadow: 0px 4px 12px rgba(0,0,0,0.1);
+}
+
+/* ==== TABLA DE HABILIDADES ==== */
+table {
+  width: 70%;
+  border-collapse: collapse;
+  margin: 30px auto;
+  background: white;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0px 4px 12px rgba(0,0,0,0.1);
+}
+
+table th, table td {
+  border: 1px solid #ddd;
+  padding: 12px;
+  text-align: center;
+}
+
+table th {
+  background-color: #0066cc;
+  color: white;
+  text-transform: uppercase;
+}
+
+table tr:nth-child(even) {
+  background-color: #f9f9f9;
+}
+
+/* ==== FORMULARIO ==== */
+form {
+  background: white;
+  padding: 25px;
+  border-radius: 10px;
+  box-shadow: 0px 4px 10px rgba(0,0,0,0.1);
+  max-width: 400px;
+  margin: auto;
+  text-align: left;
+}
+
+form h3 {
+  text-align: center;
+  margin-bottom: 15px;
+  color: #0077cc;
+}
+
+form label {
+  font-weight: bold;
+  display: block;
+  margin-top: 10px;
+}
+
+form input, form textarea {
+  width: 100%;
+  padding: 10px;
+  margin-top: 5px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+/* ==== BOTÓN FORMULARIO ==== */
+form input[type="submit"] {
+  margin-top: 15px;
+  background-color: #28a745; /* verde */
+  color: white;
+  border: none;
+  cursor: pointer;
+  font-weight: bold;
+  padding: 12px;
+  border-radius: 6px;
+  transition: background 0.3s, transform 0.2s;
+}
+
+form input[type="submit"]:hover {
+  background-color: #218838; /* verde más oscuro */
+  transform: scale(1.05);
+}
+
+/* ==== API SECTION ==== */
+#pokemonContainer {
+  margin-top: 25px;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.pokemon-card {
+  background: white;
+  border-radius: 12px;
+  padding: 15px;
+  box-shadow: 0px 4px 12px rgba(0,0,0,0.1);
+  text-align: center;
+  width: 220px;
+  transition: transform 0.2s;
+}
+
+.pokemon-card:hover {
+  transform: scale(1.05);
+}
+
+.pokemon-card img {
+  width: 100px;
+  height: 100px;
+}
+
+.pokemon-card h3 {
+  margin: 10px 0;
+  color: #0077cc;
+  font-size: 18px;
+}
+
+.type {
+  display: inline-block;
+  padding: 5px 12px;
+  margin: 5px;
+  border-radius: 8px;
+  background-color: #eee;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+/* ==== BOTONES GENERALES ==== */
+button,
+button[type="submit"] {
+  background-color: #0066cc; /* azul */
+  color: white;
+  border: none;
+  padding: 10px 18px;
+  margin: 5px;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.3s, transform 0.2s;
+}
+
+button:hover,
+button[type="submit"]:hover {
+  background-color: #004c99;
+  transform: scale(1.05);
+}
+
+/* ==== FOOTER ==== */
+footer {
+  text-align: center;
+  padding: 15px;
+  background-color: #0066cc;
+  color: white;
+  margin-top: 20px;
+}

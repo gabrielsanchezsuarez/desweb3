@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Página API</title>
+  <!-- Enlace correcto al CSS -->
+ <link rel="stylesheet" href="/Parcial_IeremySaavedra/css/style.css">
+</head>
+<body>
+  <header>
+    <h1>Consumo de API</h1>
+    <nav>
+      <a href="index.html">Inicio</a>
+      <a href="about.html">Sobre mí</a>
+      <a href="api.html">API</a>
+    </nav>
+  </header>
+
+  <section>
+    <h2>Pokémon</h2>
+
+    <!-- Botón aleatorio -->
+    <button onclick="cargarPokemonAleatorio()">Obtener Pokémon Aleatorio</button>
+
+    <!-- Buscador por nombre o ID -->
+    <br><br>
+    <input type="text" id="buscar" placeholder="Escribe nombre o ID">
+    <button onclick="buscarPokemon()">Buscar Pokémon</button>
+
+    <!-- Contenedor de Pokémon -->
+    <div id="pokemonContainer"></div>
+  </section>
+
+
+
+  <script>
+    const container = document.getElementById("pokemonContainer");
+
+    // Mostrar un Pokémon aleatorio
+    function cargarPokemonAleatorio() {
+      const randomId = Math.floor(Math.random() * 151) + 1; // 1 a 151
+      cargarPokemon(randomId);
+    }
+
+    // Buscar Pokémon por nombre o ID
+    function buscarPokemon() {
+      const nombre = document.getElementById("buscar").value.toLowerCase();
+      if(nombre) {
+        cargarPokemon(nombre);
+      } else {
+        alert("Por favor escribe un nombre o un ID.");
+      }
+    }
+
+    // Función general para cargar Pokémon desde la API
+    function cargarPokemon(pokemon) {
+      fetch(`https://pokeapi.co/api/v2/pokemon/${pokemon}`)
+        .then(res => {
+          if (!res.ok) throw new Error("Pokémon no encontrado");
+          return res.json();
+        })
+        .then(data => {
+          container.innerHTML = `
+            <div class="pokemon-card">
+              <img src="${data.sprites.front_default}" alt="${data.name}">
+              <h3>${data.name} (#${data.id})</h3>
+              <div>
+                ${data.types.map(t => `<span class="type">${t.type.name}</span>`).join("")}
+              </div>
+            </div>
+          `;
+        })
+        .catch(error => {
+          container.innerHTML = `<p style="color:red;">${error.message}</p>`;
+        });
+    }
+  </script>
+</body>
+</html>
